@@ -25,10 +25,11 @@ def validate(line: str) -> None:
 
 
 def build_review() -> str:
-    greeting = "Human greeting system lets me wave back at someone greeting the person behind me"
-    returns = "returns require moving cities"
+    # Delayed pain detection: approval first, roof damage second.
+    observation = "Human mouth recognizes dangerously hot pizza"
+    delay = "only after approving it for roof installation"
     rating = "1 star"
-    return f"{greeting}; {returns}: {rating}."
+    return f"{observation} {delay}: {rating}."
 
 
 def write_entry(line: str, output_path: str = "/output/entry.txt") -> bool:
