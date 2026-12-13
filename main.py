@@ -20,16 +20,21 @@ def validate(line: str) -> None:
         raise ValueError(f"entry must be <= {MAX_WORDS} words, got {len(words)}")
     if not STAR_RATING.search(line):
         raise ValueError("entry must close with a star rating")
+    # The review reads as observation, then verdict: require the
+    # colon separator so the rating lands as a punchline, not a tag.
+    if not re.search(r": [0-5](?:\.\d)? stars?\.$", line):
+        raise ValueError("star rating must follow a colon separator")
     if line.count(".") != 1:
         raise ValueError("entry must be a single sentence")
 
 
 def build_review() -> str:
-    # Delayed pain detection: approval first, roof damage second.
-    observation = "Human mouth recognizes dangerously hot pizza"
-    delay = "only after approving it for roof installation"
-    rating = "1 star"
-    return f"{observation} {delay}: {rating}."
+    # Nasal cycle as an unannounced shift rota: one side clocks in,
+    # the other clocks out, and nobody notifies the wearer.
+    observation = "One nostril works at a time"
+    complaint = "and they swap shifts without telling me"
+    rating = "2 stars"
+    return f"{observation} {complaint}: {rating}."
 
 
 def write_entry(line: str, output_path: str = "/output/entry.txt") -> bool:
