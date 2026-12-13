@@ -6,7 +6,7 @@ import re
 
 MAX_CHARS = 180
 MAX_WORDS = 25
-STAR_RATING = re.compile(r"\b[0-5](?:\.\d)? stars\.$")
+STAR_RATING = re.compile(r"\b[0-5](?:\.\d)? stars?\.$")
 
 
 def validate(line: str) -> None:
@@ -25,10 +25,10 @@ def validate(line: str) -> None:
 
 
 def build_review() -> str:
-    subject = "The tongue finds one tiny mouth sore"
-    behaviour = "then visits it all day like a tourist"
-    rating = "2 stars"
-    return f"{subject}, {behaviour}: {rating}."
+    greeting = "Human greeting system lets me wave back at someone greeting the person behind me"
+    returns = "returns require moving cities"
+    rating = "1 star"
+    return f"{greeting}; {returns}: {rating}."
 
 
 def write_entry(line: str, output_path: str = "/output/entry.txt") -> bool:
